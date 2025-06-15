@@ -1,0 +1,322 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Zaiets.ClaudeClient</name>
+    </assembly>
+    <members>
+        <member name="T:Zaiets.ClaudeClient.ClaudeClient">
+            <summary>
+            The primary entry point for the Zaiets.ClaudeClient library.
+            Supports chat completions, streaming, tool use, and vision.
+            </summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.ClaudeClient.#ctor(Zaiets.ClaudeClient.ClaudeClientOptions,Microsoft.Extensions.Logging.ILogger{Zaiets.ClaudeClient.ClaudeClient})">
+            <summary>Creates a new <see cref="T:Zaiets.ClaudeClient.ClaudeClient"/> with explicit options.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.ClaudeClient.#ctor(System.Net.Http.HttpClient,Zaiets.ClaudeClient.ClaudeClientOptions,Microsoft.Extensions.Logging.ILogger{Zaiets.ClaudeClient.ClaudeClient})">
+            <summary>Creates a new <see cref="T:Zaiets.ClaudeClient.ClaudeClient"/> using an existing <see cref="T:System.Net.Http.HttpClient"/> (for DI scenarios).</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.ClaudeClient.CompleteAsync(System.String,System.String,System.String,System.Nullable{System.Int32},System.Threading.CancellationToken)">
+            <summary>Sends a single user message and returns the full response.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.ClaudeClient.SendAsync(Zaiets.ClaudeClient.Models.MessageRequest,System.Threading.CancellationToken)">
+            <summary>Sends a fully configured request and returns the full response.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.ClaudeClient.StreamTextAsync(System.String,System.String,System.String,System.Nullable{System.Int32},System.Threading.CancellationToken)">
+            <summary>
+            Streams a response token-by-token, yielding each text delta as it arrives.
+            Use this for real-time output in chat interfaces.
+            </summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.ClaudeClient.StreamEventsAsync(Zaiets.ClaudeClient.Models.MessageRequest,System.Threading.CancellationToken)">
+            <summary>
+            Streams low-level <see cref="T:Zaiets.ClaudeClient.Streaming.StreamEvent"/> objects for full control over
+            tool use, usage stats, and partial JSON accumulation.
+            </summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.ClaudeClientOptions">
+            <summary>Configuration options for <see cref="T:Zaiets.ClaudeClient.ClaudeClient"/>.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.ApiKey">
+            <summary>
+            Your Anthropic API key. If not set, the client falls back to the
+            <c>ANTHROPIC_API_KEY</c> environment variable.
+            </summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.BaseUrl">
+            <summary>
+            Base URL for the Anthropic API.
+            Defaults to <c>https://api.anthropic.com</c>.
+            Override for proxies or private deployments.
+            </summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.ApiVersion">
+            <summary>Anthropic API version header value. Defaults to <c>2023-06-01</c>.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.Timeout">
+            <summary>
+            Maximum time to wait for a non-streaming response.
+            Defaults to 60 seconds.
+            </summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.StreamingTimeout">
+            <summary>
+            Maximum time to wait for a streaming response to complete.
+            Defaults to 10 minutes (long-running generations).
+            </summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.DefaultModel">
+            <summary>Default model used when none is specified on a request.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.DefaultMaxTokens">
+            <summary>Default maximum token limit when none is specified on a request.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.MaxRetries">
+            <summary>
+            Maximum number of automatic retries on transient errors (429, 529, 503).
+            Set to 0 to disable retries.
+            </summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.ClaudeClientOptions.RetryDelay">
+            <summary>
+            Initial delay before the first retry. Doubles on each subsequent attempt.
+            </summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Exceptions.ClaudeException">
+            <summary>Base exception for all errors originating from the Claude API client.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Exceptions.ClaudeApiException">
+            <summary>Thrown when the API returns a non-success HTTP status code.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Exceptions.ClaudeApiException.StatusCode">
+            <summary>The HTTP status code returned by the API.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Exceptions.ClaudeApiException.ErrorType">
+            <summary>The error type returned by the API (e.g. "invalid_request_error").</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Exceptions.ClaudeAuthenticationException">
+            <summary>Thrown when the API key is missing or rejected.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Exceptions.ClaudeRateLimitException">
+            <summary>Thrown when the API returns 429 Too Many Requests.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Exceptions.ClaudeRateLimitException.RetryAfterSeconds">
+            <summary>Seconds to wait before retrying, if the server provided a Retry-After header.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Exceptions.ClaudeOverloadedException">
+            <summary>Thrown when the API returns 529 or 503 (overloaded).</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Exceptions.ClaudeStreamException">
+            <summary>Thrown when response streaming is interrupted unexpectedly.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Extensions.ServiceCollectionExtensions">
+            <summary>Extension methods for registering <see cref="T:Zaiets.ClaudeClient.ClaudeClient"/> with Microsoft DI.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Extensions.ServiceCollectionExtensions.AddClaudeClient(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Registers <see cref="T:Zaiets.ClaudeClient.ClaudeClient"/> as a singleton using default options.
+            The API key is resolved from the <c>ANTHROPIC_API_KEY</c> environment variable.
+            </summary>
+            <example>
+            <code>
+            builder.Services.AddClaudeClient();
+            </code>
+            </example>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Extensions.ServiceCollectionExtensions.AddClaudeClient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Zaiets.ClaudeClient.ClaudeClientOptions})">
+            <summary>
+            Registers <see cref="T:Zaiets.ClaudeClient.ClaudeClient"/> as a singleton with custom configuration.
+            </summary>
+            <example>
+            <code>
+            builder.Services.AddClaudeClient(opts =>
+            {
+                opts.ApiKey = configuration["Anthropic:ApiKey"];
+                opts.DefaultModel = ClaudeModels.Opus4;
+                opts.MaxRetries = 3;
+            });
+            </code>
+            </example>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ContentBlock">
+            <summary>Discriminated union for message content blocks.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.TextBlock">
+            <summary>A plain text content block.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ImageBlock">
+            <summary>An image content block, supporting both URL and base64 sources.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.ImageBlock.FromUrl(System.String,System.String)">
+            <summary>Creates an image block from a publicly accessible URL.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.ImageBlock.FromBytes(System.Byte[],System.String)">
+            <summary>Creates an image block from raw bytes, encoding them as base64.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ImageSource">
+            <summary>The source definition for an image block.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ToolUseBlock">
+            <summary>A tool invocation block returned by the model.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ToolResultBlock">
+            <summary>A tool result block sent back by the caller after executing a tool.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ContentBlockBuilder">
+            <summary>Fluent builder for mixed content blocks.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.Message">
+            <summary>Represents a single conversation message.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Models.Message.Role">
+            <summary>The role of the message author.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Models.Message.Content">
+            <summary>The content of the message. Can be a plain string or a list of content blocks.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.Message.User(System.String)">
+            <summary>Creates a user text message.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.Message.Assistant(System.String)">
+            <summary>Creates an assistant text message.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.Message.UserWithContent(System.Collections.Generic.IEnumerable{Zaiets.ClaudeClient.Models.ContentBlock})">
+            <summary>Creates a user message with multiple content blocks (text + images).</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.Message.AssistantWithContent(System.Collections.Generic.IEnumerable{Zaiets.ClaudeClient.Models.ContentBlock})">
+            <summary>Creates an assistant message with content blocks (used when composing tool results).</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.MessageRole">
+            <summary>Well-known role constants.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ConversationBuilder">
+            <summary>Builds a conversation history fluently.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.ConversationBuilder.AddUser(System.String)">
+            <summary>Appends a user text message.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.ConversationBuilder.AddAssistant(System.String)">
+            <summary>Appends an assistant text message.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.ConversationBuilder.AddUserWithContent(System.Action{Zaiets.ClaudeClient.Models.ContentBlockBuilder})">
+            <summary>Appends a user message with mixed content (text and/or images).</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.ConversationBuilder.Build">
+            <summary>Returns the built message list.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.MessageRequest">
+            <summary>Request payload sent to the Claude Messages API.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.RequestMetadata">
+            <summary>Optional metadata attached to a request (e.g. for user attribution).</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.MessageRequestBuilder">
+            <summary>Fluent builder for <see cref="T:Zaiets.ClaudeClient.Models.MessageRequest"/>.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ClaudeModels">
+            <summary>Well-known Claude model identifiers.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.MessageResponse">
+            <summary>Full response from the Claude Messages API.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.MessageResponse.GetText">
+            <summary>Returns the concatenated text from all TextBlocks in the response.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.MessageResponse.GetToolUses">
+            <summary>Returns all ToolUseBlocks in the response (model wants to call tools).</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Models.MessageResponse.HasToolUse">
+            <summary>True when the model stopped because it wants to call a tool.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Models.MessageResponse.IsEndTurn">
+            <summary>True when the model finished its turn naturally.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.UsageInfo">
+            <summary>Token usage information for billing and monitoring.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.StopReasons">
+            <summary>Well-known stop reason strings.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ErrorResponse">
+            <summary>Error response body returned by the API.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.Tool">
+            <summary>Defines a tool that Claude can invoke during a conversation.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.Tool.Create(System.String,System.String,System.String)">
+            <summary>Creates a tool from an explicit JSON schema string.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.Tool.CreateSimple(System.String,System.String,System.ValueTuple{System.String,System.String,System.Boolean}[])">
+            <summary>Creates a simple tool with named string parameters.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Models.ToolChoice">
+            <summary>Controls how Claude uses tools during a request.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Models.ToolChoice.Auto">
+            <summary>Claude decides whether to use a tool (default).</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Models.ToolChoice.Any">
+            <summary>Claude must use at least one tool.</summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.Models.ToolChoice.Specific(System.String)">
+            <summary>Claude must use the specific named tool.</summary>
+        </member>
+        <member name="P:Zaiets.ClaudeClient.Models.ToolChoice.None">
+            <summary>Claude must not use any tools.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.SseParser">
+            <summary>Parses server-sent events from a response stream and yields typed <see cref="T:Zaiets.ClaudeClient.Streaming.StreamEvent"/> objects.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.StreamEvent">
+            <summary>Discriminated base for all server-sent events from the streaming API.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.MessageStartEvent">
+            <summary>Fires once at the start of a streaming response with metadata.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.ContentBlockStartEvent">
+            <summary>Fires each time a content block begins (text, tool_use, etc.).</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.ContentBlockDeltaEvent">
+            <summary>Carries an incremental delta for the current content block.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.ContentBlockStopEvent">
+            <summary>Signals that the current content block is complete.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.MessageDeltaEvent">
+            <summary>Fires once at the end of a streaming response with final usage stats.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.MessageStopEvent">
+            <summary>Signals the end of the stream.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.ContentDelta">
+            <summary>Incremental content within a content block.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.Streaming.StreamAccumulator">
+            <summary>Aggregates a full text response from a sequence of stream events.</summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.ToolHandler">
+            <summary>
+            Delegate type for tool handlers: receives the tool name and its input,
+            and returns a result string (or throws on error).
+            </summary>
+        </member>
+        <member name="T:Zaiets.ClaudeClient.ToolOrchestrator">
+            <summary>
+            Orchestrates a full agentic loop with automatic tool execution.
+            Keeps sending requests until the model stops asking for tools or a turn limit is reached.
+            </summary>
+        </member>
+        <member name="M:Zaiets.ClaudeClient.ToolOrchestrator.RunAsync(Zaiets.ClaudeClient.Models.MessageRequest,Zaiets.ClaudeClient.ToolHandler,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Runs the agentic loop starting from <paramref name="initialRequest"/>.
+            Calls <paramref name="toolHandler"/> for each tool use, then sends results back
+            automatically until the model produces a final text-only response.
+            </summary>
+            <param name="initialRequest">The starting request (must include tool definitions).</param>
+            <param name="toolHandler">Called for each tool invocation with the tool's input JSON.</param>
+            <param name="maxTurns">Safety cap on the number of model turns (default 10).</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The final <see cref="T:Zaiets.ClaudeClient.Models.MessageResponse"/> with no pending tool calls.</returns>
+        </member>
+    </members>
+</doc>

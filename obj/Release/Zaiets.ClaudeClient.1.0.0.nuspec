@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Zaiets.ClaudeClient</id>
+    <version>1.0.0</version>
+    <authors>Vladyslav Zaiets</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://sarmkadan.com/</projectUrl>
+    <description>Lightweight Claude API client for .NET - chat completions, streaming, tool use, vision</description>
+    <copyright>Copyright (c) 2025 Vladyslav Zaiets</copyright>
+    <tags>claude anthropic ai llm chatbot api client streaming tool-use vision</tags>
+    <repository type="git" url="https://github.com/Sarmkadan/Zaiets.ClaudeClient" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="8.0.2" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.3" exclude="Build,Analyzers" />
+        <dependency id="System.Text.Json" version="8.0.5" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="/tmp/nuget-packages/Zaiets.ClaudeClient/bin/Release/net8.0/Zaiets.ClaudeClient.dll" target="lib/net8.0/Zaiets.ClaudeClient.dll" />
+    <file src="/tmp/nuget-packages/Zaiets.ClaudeClient/bin/Release/net8.0/Zaiets.ClaudeClient.xml" target="lib/net8.0/Zaiets.ClaudeClient.xml" />
+    <file src="/tmp/nuget-packages/README.md" target="/README.md" />
+  </files>
+</package>

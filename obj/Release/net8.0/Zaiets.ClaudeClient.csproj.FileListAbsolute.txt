@@ -1,0 +1,14 @@
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.csproj.AssemblyReference.cache
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.GeneratedMSBuildEditorConfig.editorconfig
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.AssemblyInfoInputs.cache
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.AssemblyInfo.cs
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.csproj.CoreCompileInputs.cache
+/tmp/nuget-packages/Zaiets.ClaudeClient/bin/Release/net8.0/Zaiets.ClaudeClient.deps.json
+/tmp/nuget-packages/Zaiets.ClaudeClient/bin/Release/net8.0/Zaiets.ClaudeClient.dll
+/tmp/nuget-packages/Zaiets.ClaudeClient/bin/Release/net8.0/Zaiets.ClaudeClient.pdb
+/tmp/nuget-packages/Zaiets.ClaudeClient/bin/Release/net8.0/Zaiets.ClaudeClient.xml
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.dll
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/refint/Zaiets.ClaudeClient.dll
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.xml
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/Zaiets.ClaudeClient.pdb
+/tmp/nuget-packages/Zaiets.ClaudeClient/obj/Release/net8.0/ref/Zaiets.ClaudeClient.dll
